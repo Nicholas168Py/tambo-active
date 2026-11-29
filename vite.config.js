@@ -12,12 +12,14 @@ export default defineConfig({
     chunkSizeWarningLimit: 700,
     rollupOptions: {
       output: {
+        entryFileNames: 'assets/[name].js',
+        chunkFileNames: (chunkInfo) => `assets/${chunkInfo.name.toLowerCase()}.js`,
+        assetFileNames: 'assets/[name].[ext]',
         manualChunks(id) {
           if (id.includes('node_modules/gsap')) return 'vendor';
           if (id.includes('node_modules/lenis')) return 'lenis';
           if (id.includes('node_modules/lucide')) return 'icons';
           if (id.includes('node_modules/three')) return 'three';
-          if (id.includes('Configurator3D')) return 'configurator-3d';
         }
       }
     }
