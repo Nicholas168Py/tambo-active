@@ -23,16 +23,4 @@
   }
 }
 
-@media (min-width: 1024px) {
-  .lg\:max-h-\[500px\] {
-    max-height: 450px;
-  }
-}
-
-@media (min-width: 1280px) {
-  .xl\:h-40 {
-    height: 13rem !important;
-  }
-}
-
 

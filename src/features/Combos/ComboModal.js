@@ -261,7 +261,7 @@ export class ComboModal {
           </button>
 
           <div class="flex-1 text-center px-2 min-w-0">
-            <h1 class="text-base sm:text-lg font-black uppercase tracking-tight text-neutral-950 truncate">
+            <h1 class="text-lg sm:text-lg font-black uppercase tracking-tight text-neutral-950 truncate">
               ${this.combo.titulo}
             </h1>
           </div>
@@ -298,24 +298,24 @@ export class ComboModal {
               </div>
 
               <!-- Título y Subtítulo -->
-              <h2 class="text-xl sm:text-2xl font-black text-neutral-900 tracking-tight uppercase leading-tight w-full">
+              <h2 class="text-2xl sm:text-2xl font-black text-neutral-900 tracking-tight uppercase leading-tight w-full">
                 ${this.combo.titulo}
               </h2>
-              <p class="text-xs sm:text-sm text-neutral-500 mt-0.5 w-full">
+              <p class="text-sm sm:text-sm text-neutral-500 mt-0.5 w-full">
                 ${this.combo.subtitulo} • ${this.combo.unidades} ${this.combo.unidades === 1 ? 'unidad' : 'unidades'}
               </p>
 
               <!-- Fila de Precios Centrada -->
               <div class="mt-2.5 sm:mt-4 flex items-center justify-center md:justify-start flex-wrap gap-2.5 w-full">
-                <span class="text-2xl sm:text-3xl font-extrabold text-red-600 tracking-tight">
+                <span class="text-3xl sm:text-3xl font-extrabold text-red-600 tracking-tight">
                   ${formatearCOP(this.combo.precio)}
                 </span>
-                <span class="text-sm sm:text-base text-neutral-400 line-through font-semibold">
+                <span class="text-base sm:text-base text-neutral-400 line-through font-semibold">
                   ${formatearCOP(this.combo.precioOriginal)}
                 </span>
                 ${
                   this.combo.ahorro
-                    ? `<span class="bg-emerald-100 text-emerald-800 text-[11px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full shadow-2xs">${this.combo.ahorro}</span>`
+                    ? `<span class="bg-emerald-100 text-emerald-800 text-xs sm:text-xs font-bold px-2.5 py-0.5 rounded-full shadow-2xs">${this.combo.ahorro}</span>`
                     : ''
                 }
               </div>
@@ -393,7 +393,7 @@ export class ComboModal {
            ======================================================== -->
         <div class="md:hidden sticky bottom-0 left-0 right-0 p-3.5 bg-white border-t border-neutral-200 z-30 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] pb-[max(0.875rem,env(safe-area-inset-bottom))] shrink-0">
           <button type="button" data-modal-submit ${!this.esValido ? 'disabled' : ''}
-            class="w-full py-4 rounded-2xl font-bold transition-all duration-200 flex items-center justify-center gap-2 text-sm uppercase tracking-wider ${
+            class="w-full py-4 rounded-2xl font-black transition-all duration-200 flex items-center justify-center gap-2 text-base uppercase tracking-wider ${
               this.esValido
                 ? 'bg-neutral-900 hover:bg-black text-white shadow-lg shadow-neutral-900/15 active:scale-[0.98]'
                 : 'bg-neutral-200 text-neutral-400 cursor-not-allowed'

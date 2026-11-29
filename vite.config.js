@@ -17,6 +17,7 @@ export default defineConfig({
           if (id.includes('node_modules/lenis')) return 'lenis';
           if (id.includes('node_modules/lucide')) return 'icons';
           if (id.includes('node_modules/three')) return 'three';
+          if (id.includes('Configurator3D')) return 'configurator-3d';
         }
       }
     }

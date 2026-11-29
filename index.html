@@ -9,9 +9,9 @@
     content="Camiseta deportiva premium de alta calidad. Elige tu color y logo, personaliza tu camiseta y recíbela en la puerta de tu casa." />
   <meta name="theme-color" content="#0c0c0c" />
   <link rel="canonical" href="https://tamboactive.com/" />
-  <link rel="icon" href="/Tambo-Logo.png" type="image/png" />
-  <link rel="shortcut icon" href="/favicon.png" type="image/png" />
-  <link rel="apple-touch-icon" href="/favicon.png" />
+  <link rel="icon" href="./favicon.ico" sizes="any" />
+  <link rel="icon" href="./favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   
 
   <!-- Open Graph -->
@@ -95,47 +95,112 @@
   <link rel="stylesheet" media="print" onload="this.media='all'"
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
   <link rel="preload" as="style"
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" />
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" />
   <link rel="stylesheet" media="print" onload="this.media='all'"
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" />
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" />
   <noscript>
     <link rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
     <link rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" />
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" />
   </noscript>
 
-  <!-- Auto-recuperación de imágenes en primera carga (Safari / InfinityFree / WebP) -->
+  <!-- Diagnóstico de errores y auto-recuperación de imágenes (Safari / InfinityFree / WebP) -->
   <script>
     (function () {
+      console.log('🚀 [Diagnóstico Tambo] Iniciando carga de página:', window.location.href);
+
       window.addEventListener(
         'error',
         function (e) {
           var target = e.target;
-          if (target && target.tagName === 'IMG') {
-            var retries = parseInt(target.getAttribute('data-img-retries') || '0', 10);
-            if (retries < 3) {
-              target.setAttribute('data-img-retries', retries + 1);
-              var delay = 350 * (retries + 1);
+          // 1. Errores de carga de recursos (IMG, SOURCE, LINK, SCRIPT)
+          if (target && target !== window && target.tagName) {
+            var resourceUrl =
+              target.currentSrc ||
+              target.src ||
+              target.href ||
+              (target.getAttribute && (target.getAttribute('src') || target.getAttribute('href') || target.getAttribute('srcset'))) ||
+              '(sin URL)';
+
+            console.error('❌ [Error de Recurso 404/Fallo]', {
+              etiqueta: target.tagName,
+              urlSolicitada: resourceUrl,
+              id: target.id || null,
+              clases: target.className || null,
+              alt: target.alt || null,
+              elemento: target
+            });
+
+            var img =
+              target.tagName === 'IMG'
+                ? target
+                : target.tagName === 'SOURCE'
+                ? target.parentElement && target.parentElement.querySelector('img')
+                : null;
+            if (!img) return;
+
+            var retries = parseInt(img.getAttribute('data-img-retries') || '0', 10);
+            if (retries < 2) {
+              img.setAttribute('data-img-retries', retries + 1);
+              var delay = 300 * (retries + 1);
               setTimeout(function () {
-                var src = target.getAttribute('src') || target.src;
+                var src = img.getAttribute('src') || img.src;
                 if (!src) return;
                 var cleanSrc = src.split('?')[0];
 
-                // Si es la imagen Corredor.webp y falló en Safari, intentar fallback a Corredor.png
-                if (cleanSrc.indexOf('Corredor.webp') !== -1 && retries >= 1) {
-                  target.src = cleanSrc.replace('Corredor.webp', 'Corredor.png') + '?v=' + Date.now();
+                if (cleanSrc.indexOf('Corredor.webp') !== -1 || cleanSrc.indexOf('Corredor.png') !== -1) {
+                  console.warn('🔄 [Reintento Imagen Hero] Cambiando a fallback ./Corredor.png');
+                  img.src = './Corredor.png';
                   return;
                 }
 
-                var sep = cleanSrc.indexOf('?') === -1 ? '?' : '&';
-                target.src = cleanSrc + sep + '_rt=' + Date.now();
+                var retryUrl = cleanSrc + '?v=' + Date.now();
+                console.warn('🔄 [Reintento Imagen #' + (retries + 1) + ']', retryUrl);
+                img.src = retryUrl;
               }, delay);
             }
+          } else {
+            // 2. Errores de ejecución JavaScript
+            console.error('❌ [Error JS Global]', {
+              mensaje: e.message,
+              archivo: e.filename,
+              linea: e.lineno,
+              columna: e.colno,
+              error: e.error
+            });
           }
         },
-        true // Fase de captura para interceptar errores de carga de imágenes
+        true // Fase de captura
       );
+
+      // 3. Promesas rechazadas no capturadas (fetch, imports dinámicos, etc.)
+      window.addEventListener('unhandledrejection', function (e) {
+        console.error('❌ [Promesa Rechazada / Fetch Fallido]', e.reason);
+      });
+
+      // 4. Reporte completo al finalizar la carga de la página
+      window.addEventListener('load', function () {
+        var imgs = Array.prototype.slice.call(document.querySelectorAll('img'));
+        var fallidas = [];
+        var cargadas = 0;
+
+        imgs.forEach(function (img) {
+          var src = img.currentSrc || img.getAttribute('src') || img.getAttribute('data-src');
+          if (img.complete && img.naturalWidth > 0) {
+            cargadas++;
+          } else if (!img.getAttribute('data-src')) {
+            fallidas.push({ alt: img.alt, src: src, elemento: img });
+          }
+        });
+
+        console.log('📊 [Diagnóstico Tambo - Resumen de Imágenes]', {
+          totalEnDOM: imgs.length,
+          cargadasOK: cargadas,
+          fallidasOPendientes: fallidas.length,
+          detalleFallidas: fallidas
+        });
+      });
     })();
   </script>
 
