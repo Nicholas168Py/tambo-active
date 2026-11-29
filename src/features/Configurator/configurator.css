@@ -14,7 +14,6 @@ html.dark .config-preview {
 }
 
 @media (min-width: 1024px) {
-  .lg\:max-h-\[500px\],
   .config-preview {
     max-height: 450px;
   }

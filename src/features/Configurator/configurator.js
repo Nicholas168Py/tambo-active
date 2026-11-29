@@ -140,16 +140,22 @@ export class Configurator extends Component {
    */
   _iniciarCarga3D(contenedor3D) {
     const cargar = () => {
-      import('../../three/Configurator3D.js').then(({ Configurator3D }) => {
-        if (this._destruido) return;
-        this._tres = new Configurator3D(contenedor3D);
-        const activeColorObj = COLORES.find((c) => c.id === this.colorSeleccionado);
-        this._tres.aplicarSeleccion({
-          color: activeColorObj ? activeColorObj.hex : '#111111',
-          logo: 'tambo'
+      console.log('🎨 [Diagnóstico 3D] Importando módulo Configurator3D...');
+      import('../../three/Configurator3D.js')
+        .then(({ Configurator3D }) => {
+          if (this._destruido) return;
+          console.log('✅ [Diagnóstico 3D] Módulo Configurator3D cargado correctamente.');
+          this._tres = new Configurator3D(contenedor3D);
+          const activeColorObj = COLORES.find((c) => c.id === this.colorSeleccionado);
+          this._tres.aplicarSeleccion({
+            color: activeColorObj ? activeColorObj.hex : '#111111',
+            logo: 'tambo'
+          });
+          this._tres.montar();
+        })
+        .catch((err) => {
+          console.error('❌ [Diagnóstico 3D] Error al importar Configurator3D:', err);
         });
-        this._tres.montar();
-      });
     };
 
     if (!('IntersectionObserver' in window)) {
@@ -179,9 +185,25 @@ export class Configurator extends Component {
     const arrancar = () => {
       enIdle(() => {
         if (this._destruido) return;
+        console.log('📦 [Diagnóstico 3D] Precargando modelo 3D en segundo plano...');
         import('../../three/Configurator3D.js')
-          .then(({ rutaModelo }) => fetch(rutaModelo).catch(() => {}))
-          .catch(() => {});
+          .then(({ rutaModelo }) => {
+            console.log('🔗 [Diagnóstico 3D] URL del modelo 3D (.glb):', rutaModelo);
+            return fetch(rutaModelo)
+              .then((res) => {
+                if (!res.ok) {
+                  console.error('❌ [Diagnóstico 3D] Error HTTP al precargar modelo .glb:', res.status, rutaModelo);
+                } else {
+                  console.log('✅ [Diagnóstico 3D] Modelo .glb precargado con éxito:', rutaModelo);
+                }
+              })
+              .catch((err) => {
+                console.error('❌ [Diagnóstico 3D] Fallo de red al precargar modelo .glb:', rutaModelo, err);
+              });
+          })
+          .catch((err) => {
+            console.error('❌ [Diagnóstico 3D] Fallo al precargar el chunk 3D:', err);
+          });
       });
     };
     if (document.readyState === 'complete') arrancar();

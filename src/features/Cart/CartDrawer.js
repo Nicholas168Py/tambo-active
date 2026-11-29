@@ -223,7 +223,7 @@ export class CartDrawer extends Component {
           <!-- Detalles del Ítem -->
           <div class="flex-1 min-w-0">
             <div class="flex justify-between items-start gap-2">
-              <h4 class="text-slate-900 dark:text-white font-bold text-sm truncate transition-colors">${item.name}</h4>
+              <h4 class="text-slate-900 dark:text-white font-bold text-base sm:text-sm truncate transition-colors">${item.name}</h4>
               <button type="button" data-remove-item="${item.id}" aria-label="Eliminar ${item.name}"
                 class="text-slate-400 hover:text-red-600 dark:text-gray-500 dark:hover:text-red-400 p-1 rounded-md hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
                 <i data-lucide="trash-2" class="w-4 h-4"></i>
@@ -231,7 +231,7 @@ export class CartDrawer extends Component {
             </div>
 
             <!-- Etiquetas: Modalidad, Color, Talla -->
-            <div class="flex flex-wrap items-center gap-1.5 mt-1 text-[11px] text-slate-700 dark:text-gray-300">
+            <div class="flex flex-wrap items-center gap-1.5 mt-1 text-xs text-slate-700 dark:text-gray-300">
               ${item.bundleModeLabel ? `<span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300 font-bold uppercase text-[10px]">${item.bundleModeLabel}</span>` : ''}
               <span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-white/10 font-medium">${item.colorDetailsText || item.color}</span>
               ${item.logo && item.logo !== 'Estándar' && item.logo !== 'Sin logo' ? `<span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-white/10 font-medium">${item.logo}</span>` : ''}
@@ -245,7 +245,7 @@ export class CartDrawer extends Component {
                   class="w-6 h-6 rounded-full flex items-center justify-center text-slate-600 dark:text-gray-400 hover:text-black dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 active:scale-95 transition-all">
                   <i data-lucide="minus" class="w-3 h-3"></i>
                 </button>
-                <span class="w-7 text-center font-bold text-xs text-slate-900 dark:text-white select-none">${item.quantity}</span>
+                <span class="w-7 text-center font-bold text-sm sm:text-xs text-slate-900 dark:text-white select-none">${item.quantity}</span>
                 <button type="button" data-item-qty-plus="${item.id}" aria-label="Aumentar"
                   class="w-6 h-6 rounded-full flex items-center justify-center text-slate-600 dark:text-gray-400 hover:text-black dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 active:scale-95 transition-all">
                   <i data-lucide="plus" class="w-3 h-3"></i>
@@ -253,7 +253,7 @@ export class CartDrawer extends Component {
               </div>
 
               <div class="text-right">
-                <span class="text-slate-950 dark:text-white font-extrabold text-sm transition-colors">${formatearCOP(item.totalPrice)}</span>
+                <span class="text-slate-950 dark:text-white font-extrabold text-base sm:text-sm transition-colors">${formatearCOP(item.totalPrice)}</span>
               </div>
             </div>
           </div>

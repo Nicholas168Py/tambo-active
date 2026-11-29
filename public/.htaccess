@@ -1,15 +1,16 @@
 # Configuración optimizada para InfinityFree / Apache
-<IfModule mod_mime.c>
-  AddType text/css .css
-  AddType application/javascript .js
-  AddType model/gltf-binary .glb
-  AddType application/manifest+json .webmanifest .json
-  AddType application/json .json
-  AddType image/svg+xml .svg
-  AddType image/webp .webp
-  AddType image/png .png
-  AddType image/jpeg .jpg .jpeg
-</IfModule>
+ErrorDocument 404 /index.html
+
+# Tipos MIME explícitos (esencial para que WebP, CSS y JS no se sirvan como text/plain en Safari / InfinityFree)
+AddType text/css .css
+AddType application/javascript .js
+AddType model/gltf-binary .glb
+AddType application/manifest+json .webmanifest .json
+AddType application/json .json
+AddType image/svg+xml .svg
+AddType image/webp .webp
+AddType image/png .png
+AddType image/jpeg .jpg .jpeg
 
 <IfModule mod_headers.c>
   <FilesMatch "\.(glb|webp|png|jpe?g|svg|ico)$">

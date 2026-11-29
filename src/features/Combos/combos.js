@@ -84,20 +84,20 @@ export class Combos extends Component {
         
         <div class="flex-1 flex flex-col">
           <!-- Imagen Optimizada (Vertical en celular, altura controlada en escritorio) -->
-          <div class="relative w-full aspect-[4/3.5] sm:aspect-auto h-auto sm:h-36 lg:h-38 xl:h-[13rem] xl:h-40 rounded-xl sm:rounded-2xl bg-white !bg-white border border-neutral-200 dark:border-neutral-800 flex items-center justify-center p-2 mb-2 overflow-hidden shrink-0">
-            <img src="${imgSrc}" alt="${combo.titulo}" data-combo-card-img="${combo.id}" class="w-full h-full max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-200 block" loading="lazy" decoding="async" width="400" height="350" onerror="if(!this.dataset.retried){this.dataset.retried='1';var s=this;setTimeout(function(){s.src=s.src.split('?')[0]+'?v='+Date.now();},350);}" />
+          <div class="relative w-full aspect-[4/3.5] sm:aspect-auto h-auto sm:h-36 lg:h-38 xl:h-[13rem] rounded-xl sm:rounded-2xl bg-white border border-neutral-200 dark:border-neutral-800 flex items-center justify-center p-2 mb-2 overflow-hidden shrink-0">
+            <img src="${imgSrc}" alt="${combo.titulo}" data-combo-card-img="${combo.id}" class="w-full h-full max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-200 block" loading="eager" decoding="async" width="400" height="350" onerror="if(!this.dataset.retried){this.dataset.retried='1';var s=this;setTimeout(function(){s.src=s.src.split('?')[0]+'?v='+Date.now();},300);}" />
           </div>
 
           <!-- Título y Precios -->
-          <h3 class="text-base sm:text-lg lg:text-xl font-bold tracking-tight text-black dark:text-white leading-tight">
+          <h3 class="text-lg sm:text-lg lg:text-xl font-bold tracking-tight text-black dark:text-white leading-tight">
             ${combo.titulo}
           </h3>
-          <p class="text-[11px] sm:text-xs font-normal text-neutral-500 dark:text-neutral-400 mt-0.5">
+          <p class="text-xs sm:text-xs font-normal text-neutral-500 dark:text-neutral-400 mt-0.5">
             ${combo.subtitulo}
           </p>
 
           <div class="mt-1.5 flex flex-wrap items-baseline gap-1.5">
-            <span class="text-lg sm:text-xl lg:text-2xl font-black text-red-600 dark:text-red-500">
+            <span class="text-xl sm:text-xl lg:text-2xl font-black text-red-600 dark:text-red-500">
               ${formatearCOP(combo.precio)}
             </span>
             <span class="text-xs sm:text-sm line-through text-black dark:text-white font-semibold opacity-60">
@@ -105,17 +105,17 @@ export class Combos extends Component {
             </span>
             ${
               combo.ahorro
-                ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-950 dark:bg-emerald-500/20 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/30">${combo.ahorro}</span>`
+                ? `<span class="text-xs font-bold px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-950 dark:bg-emerald-500/20 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/30">${combo.ahorro}</span>`
                 : ''
             }
           </div>
 
           <!-- Lista de Beneficios y Descripción -->
-          <p class="mt-1.5 text-[11px] sm:text-xs leading-snug font-normal text-neutral-600 dark:text-neutral-300 line-clamp-2">
+          <p class="mt-1.5 text-xs sm:text-xs leading-normal font-normal text-neutral-600 dark:text-neutral-300 line-clamp-2">
             ${combo.descripcionRegla}
           </p>
 
-          <ul class="mt-2 pt-2 border-t border-neutral-100 dark:border-neutral-800 space-y-1 text-[11px] sm:text-xs text-black dark:text-white font-medium flex-1">
+          <ul class="mt-2 pt-2 border-t border-neutral-100 dark:border-neutral-800 space-y-1 text-xs sm:text-xs text-black dark:text-white font-medium flex-1">
             ${combo.beneficios
               .map(
                 (b) => `
@@ -132,7 +132,7 @@ export class Combos extends Component {
         <!-- CTA de Apertura del Modal (Siempre visible en escritorio) -->
         <div class="pt-2.5 mt-2 border-t border-neutral-100 dark:border-neutral-800">
           <button type="button" data-open-combo="${combo.id}"
-            class="w-full py-2.5 px-3 rounded-xl font-bold uppercase tracking-wider text-xs sm:text-sm transition-all duration-200 bg-neutral-950 text-white hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-neutral-200 hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-1.5 shadow-sm">
+            class="w-full py-2.5 px-3 rounded-xl font-bold uppercase tracking-wider text-sm sm:text-sm transition-all duration-200 bg-neutral-950 text-white hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-neutral-200 hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-1.5 shadow-sm">
             <span>Elegir opciones</span>
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </button>
@@ -147,23 +147,23 @@ export class Combos extends Component {
         <div data-open-combo="${combo.id}" class="w-full flex md:hidden flex-row items-stretch bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-black dark:hover:border-white rounded-2xl p-2.5 transition-all duration-200 hover:shadow-md group relative overflow-hidden cursor-pointer">
           
           <!-- Imagen izquierda (Thumbnail) -->
-          <div class="w-28 h-28 min-w-[112px] rounded-xl bg-white !bg-white border border-neutral-200 dark:border-neutral-800 p-1.5 flex items-center justify-center shrink-0 overflow-hidden relative">
-            <img src="${imgSrc}" alt="${combo.titulo}" data-combo-card-img="${combo.id}" class="w-full h-full max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-200 block" loading="lazy" decoding="async" width="112" height="112" onerror="if(!this.dataset.retried){this.dataset.retried='1';var s=this;setTimeout(function(){s.src=s.src.split('?')[0]+'?v='+Date.now();},350);}" />
+          <div class="w-28 h-28 min-w-[112px] rounded-xl bg-white border border-neutral-200 dark:border-neutral-800 p-1.5 flex items-center justify-center shrink-0 overflow-hidden relative">
+            <img src="${imgSrc}" alt="${combo.titulo}" data-combo-card-img="${combo.id}" class="w-full h-full max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-200 block" loading="eager" decoding="async" width="112" height="112" onerror="if(!this.dataset.retried){this.dataset.retried='1';var s=this;setTimeout(function(){s.src=s.src.split('?')[0]+'?v='+Date.now();},300);}" />
           </div>
 
           <!-- Información derecha -->
           <div class="flex-1 min-w-0 pl-3 flex flex-col justify-between py-0.5">
             <div>
               <div class="flex items-start justify-between gap-1">
-                <h3 class="text-sm font-bold tracking-tight text-black dark:text-white leading-tight truncate">
+                <h3 class="text-base font-bold tracking-tight text-black dark:text-white leading-tight truncate">
                   ${combo.titulo}
                 </h3>
-                <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 shrink-0">
+                <span class="inline-block text-xs font-bold px-1.5 py-0.5 rounded bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 shrink-0">
                   ${combo.subtitulo}
                 </span>
               </div>
 
-              <p class="text-[11px] leading-snug font-normal text-neutral-500 dark:text-neutral-400 line-clamp-2 mt-1">
+              <p class="text-xs leading-normal font-normal text-neutral-500 dark:text-neutral-400 line-clamp-2 mt-1">
                 ${combo.descripcionRegla}
               </p>
             </div>
@@ -173,18 +173,18 @@ export class Combos extends Component {
               <div class="flex items-center gap-1.5 min-w-0">
                 ${
                   combo.ahorro
-                    ? `<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-950 dark:bg-emerald-500/20 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/30 shrink-0">${combo.ahorro}</span>`
+                    ? `<span class="text-xs font-black px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-950 dark:bg-emerald-500/20 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/30 shrink-0">${combo.ahorro}</span>`
                     : ''
                 }
                 <div class="flex flex-col min-w-0 leading-tight">
-                  <span class="text-[10px] line-through text-neutral-400 dark:text-neutral-500 font-medium leading-none">${formatearCOP(combo.precioOriginal)}</span>
-                  <span class="text-xs sm:text-sm font-black text-red-600 dark:text-red-500 leading-tight">${formatearCOP(combo.precio)}</span>
+                  <span class="text-xs line-through text-neutral-400 dark:text-neutral-500 font-medium leading-none">${formatearCOP(combo.precioOriginal)}</span>
+                  <span class="text-sm sm:text-base font-black text-red-600 dark:text-red-500 leading-tight">${formatearCOP(combo.precio)}</span>
                 </div>
               </div>
 
-              <button type="button" data-open-combo="${combo.id}" class="py-1 px-2.5 rounded-lg text-[11px] font-bold uppercase tracking-wider bg-neutral-950 text-white dark:bg-white dark:text-black flex items-center gap-1 shrink-0 shadow-xs pointer-events-none">
+              <button type="button" data-open-combo="${combo.id}" class="py-1.5 px-3 rounded-lg text-xs font-bold uppercase tracking-wider bg-neutral-950 text-white dark:bg-white dark:text-black flex items-center gap-1 shrink-0 shadow-xs pointer-events-none">
                 <span>Elegir</span>
-                <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
               </button>
             </div>
 
